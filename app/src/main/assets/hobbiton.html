@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Hobbiton Paperland Mobile</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body, html { width: 100%; height: 100%; overflow: hidden; }
+  #scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #5698c3 0%, #98c9e2 55%, #f4e3b2 100%);
+    transition: background 1.5s ease;
+    overflow: hidden;
+  }
+  #scene.sunset { background: linear-gradient(180deg, #2c2a4a 0%, #904e55 45%, #f28f3b 85%, #ffd166 100%); }
+  #scene.night { background: linear-gradient(180deg, #0b132b 0%, #1c2541 60%, #3a506b 100%); }
+  #scene.dawn { background: linear-gradient(180deg, #4a6fa5 0%, #c08497 55%, #f7af9d 100%); }
+
+  .paper-grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    opacity: 0.06;
+    background-image: radial-gradient(#000 1px, transparent 0), radial-gradient(#fff 1px, transparent 0);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .layer {
+    position: absolute; bottom: 0; left: -25%; width: 150%;
+    transition: transform 0.15s ease-out;
+  }
+
+  #celestial {
+    position: absolute; top: 15%; right: 16%; width: 72px; height: 72px;
+    border-radius: 50%; background: #fff3b0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2), 0 0 45px rgba(255, 243, 176, 0.75);
+    transition: all 1.5s ease;
+  }
+  #scene.night #celestial { background: #f8f9fa; box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 30px rgba(255,255,255,0.5); }
+
+  .mountains { height: 52%; z-index: 2; }
+  .mountains svg { width: 100%; height: 100%; filter: drop-shadow(0 -6px 12px rgba(0,0,0,0.2)); }
+
+  .hills-back { height: 42%; z-index: 3; }
+  .hills-back svg { width: 100%; height: 100%; filter: drop-shadow(0 -8px 14px rgba(0,0,0,0.25)); }
+
+  .hills-mid { height: 34%; z-index: 4; }
+  .hills-mid svg { width: 100%; height: 100%; filter: drop-shadow(0 -10px 18px rgba(0,0,0,0.32)); }
+
+  .bag-end { height: 28%; z-index: 5; }
+  .bag-end svg { width: 100%; height: 100%; filter: drop-shadow(0 -12px 20px rgba(0,0,0,0.42)); }
+
+  .hobbit-door {
+    position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 96px; border-radius: 50%;
+    background: #2d6a4f; border: 9px solid #7f4f24;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.4), 0 8px 16px rgba(0,0,0,0.45);
+    z-index: 6;
+  }
+  .hobbit-door::after {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 14px; height: 14px; border-radius: 50%; background: #e9c46a;
+  }
+
+  .hobbit-window {
+    position: absolute; bottom: 12%; width: 44px; height: 44px; border-radius: 50%;
+    background: #a8dadc; border: 5px solid #7f4f24;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.35), 0 6px 12px rgba(0,0,0,0.4);
+    z-index: 6; transition: background 1.5s ease, box-shadow 1.5s ease;
+  }
+  .hobbit-window.left { left: 31%; }
+  .hobbit-window.right { left: 69%; transform: translateX(-100%); }
+  #scene.night .hobbit-window, #scene.sunset .hobbit-window {
+    background: #ffb703;
+    box-shadow: inset 0 0 12px #fb8500, 0 0 24px rgba(255, 183, 3, 0.75);
+  }
+
+  .smoke-ring {
+    position: absolute; border: 3px solid rgba(255,255,255,0.8); border-radius: 50%;
+    pointer-events: none; z-index: 15;
+    animation: floatUp 5s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; }
+    100% { transform: translate(-20%, -220px) scale(2.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div id="scene">
+    <div id="celestial"></div>
+
+    <div class="layer mountains" data-parallax="30">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path fill="#749eb2" d="M0,400 L0,220 L220,90 L460,240 L720,60 L1020,230 L1280,100 L1440,210 L1440,400 Z"/>
+      </svg>
+    </div>
+
+    <div class="layer hills-back" data-parallax="65">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#6a994e" d="M0,320 L0,160 Q360,40 720,170 T1440,130 L1440,320 Z"/>
+      </svg>
+    </div>
+
+    <div class="layer hills-mid" data-parallax="110">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#386641" d="M0,320 L0,190 Q420,90 860,200 T1440,160 L1440,320 Z"/>
+      </svg>
+    </div>
+
+    <div class="layer bag-end" data-parallax="160">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#52796f" d="M0,320 L0,210 Q720,60 1440,210 L1440,320 Z"/>
+      </svg>
+      <div class="hobbit-window left"></div>
+      <div class="hobbit-door"></div>
+      <div class="hobbit-window right"></div>
+    </div>
+
+    <div class="paper-grain"></div>
+  </div>
+
+<script>
+  const scene = document.getElementById('scene');
+  const layers = document.querySelectorAll('.layer');
+
+  // Automatic time-of-day lighting based on device clock
+  function updateTimeOfDay() {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 9) scene.className = 'dawn';
+    else if (hour >= 9 && hour < 17) scene.className = '';
+    else if (hour >= 17 && hour < 20) scene.className = 'sunset';
+    else scene.className = 'night';
+  }
+  updateTimeOfDay();
+  setInterval(updateTimeOfDay, 60000);
+
+  // Native Android launcher home-screen swipe parallax callback (xOffset: 0.0 to 1.0)
+  window.onLauncherScroll = function(xOffset) {
+    const centered = (xOffset - 0.5) * -1;
+    layers.forEach(layer => {
+      const range = parseFloat(layer.getAttribute('data-parallax'));
+      layer.style.transform = `translateX(${centered * range}px)`;
+    });
+  };
+
+  // Spawn smoke ring on home screen tap
+  window.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    const ring = document.createElement('div');
+    ring.className = 'smoke-ring';
+    ring.style.width = '20px';
+    ring.style.height = '20px';
+    ring.style.left = touch.clientX + 'px';
+    ring.style.top = touch.clientY + 'px';
+    scene.appendChild(ring);
+    setTimeout(() => ring.remove(), 5000);
+  });
+</script>
+</body>
+</html>
