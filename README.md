@@ -1,4 +1,4 @@
-# Hobbiton Paperland — Standalone Android App
+# Hobbiton Paperland — Standalone Android App - JUST A TEST, DON'T BOTHER USING
 
 A complete, zero-registration Android Live Wallpaper project built in Kotlin. It includes a launcher companion screen with a one-tap **"Set Live Wallpaper"** button, automatic time-of-day lighting, home-screen swipe parallax, and touch-triggered smoke rings.
 
